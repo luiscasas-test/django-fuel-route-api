@@ -1,0 +1,39 @@
+{
+  "info": {
+    "name": "Fuel Route API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8000/api/health/"
+      }
+    },
+    {
+      "name": "Route Fuel Plan - Seattle to Los Angeles",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Seattle, WA\",\n  \"finish\": \"Los Angeles, CA\"\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/route-fuel/"
+      }
+    },
+    {
+      "name": "Route Fuel Plan - Coordinates Skip Geocoding",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"start\": \"Seattle, WA\",\n  \"start_lat\": 47.6062,\n  \"start_lon\": -122.3321,\n  \"finish\": \"Los Angeles, CA\",\n  \"finish_lat\": 34.0522,\n  \"finish_lon\": -118.2437\n}"
+        },
+        "url": "http://127.0.0.1:8000/api/route-fuel/"
+      }
+    }
+  ]
+}

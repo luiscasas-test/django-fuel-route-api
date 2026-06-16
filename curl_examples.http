@@ -1,0 +1,24 @@
+### Health check
+GET http://127.0.0.1:8000/api/health/
+
+### Route fuel plan
+POST http://127.0.0.1:8000/api/route-fuel/
+Content-Type: application/json
+
+{
+  "start": "Seattle, WA",
+  "finish": "Los Angeles, CA"
+}
+
+### Route fuel plan with coordinates to skip geocoding
+POST http://127.0.0.1:8000/api/route-fuel/
+Content-Type: application/json
+
+{
+  "start": "Seattle, WA",
+  "start_lat": 47.6062,
+  "start_lon": -122.3321,
+  "finish": "Los Angeles, CA",
+  "finish_lat": 34.0522,
+  "finish_lon": -118.2437
+}
